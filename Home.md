@@ -159,6 +159,18 @@ $ terraform apply
 Note: Only a single terraform file (example file) should exist in the home folder to execute the above mentioned three commands. Once the resource is tested move that file to examples folder. 
 
 Note: Currently this SDK supports OneView API 2200 minimally, where we can test OneView API 2200 version with this SDK. If API version used is not supported then error will be thrown. If API version is not provided then appliance's maximum supported API version will be used. 
+## Migration from Terraform version 0.11 to 0.12.x
+
+The terraform-provider-oneview now supports Terraform 0.12.x . If you were using the configuration files which were compatible to Terraform 0.11 , those need to be upgraded to Terraform 0.12  using the below command :
+
+	terraform 0.12upgrade 
+
+More details about upgrade process can be found [here](https://www.terraform.io/upgrade-guides/0-12.html)
+
+Terraform 0.12 compatible provider is available in branch Terraform-0.12.
+
+https://github.com/HewlettPackard/terraform-provider-oneview/tree/Terraform-0.12
+
 
 ## API Implementation
 
