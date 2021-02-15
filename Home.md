@@ -160,7 +160,46 @@ Note: Only a single terraform file (example file) should exist in the home folde
 
 Note: Currently this SDK supports OneView API 2200 minimally, where we can test OneView API 2200 version with this SDK. If API version used is not supported then error will be thrown. If API version is not provided then appliance's maximum supported API version will be used. 
 ## Migration from Terraform version 0.11 to 0.12.x
+### Planning for a Migration 
+ Installing Go
+```bash 
+$ apt-get install build-essential git wget
+$ wget https://golang.org/dl/go1.15.7.linux-amd64.tar.gz
 
+#unzip and untar the file 
+$ tar -zxvf go1.15.7.linux-amd64.tar.gz
+
+# move it to /usr/local/ and create directory for Go.
+$ mv go/ /usr/local/ 
+$ mkdir ~/go
+```
+```bash 
+# Setting Environment Variable 
+$ export GOROOT=/usr/local/go
+$ export GOPATH=$HOME/go 
+$ export PATH=$PATH:$GOROOT/bin:$GOPATH/bin
+```
+- Installing Terraform
+
+	Install Terraform 0.12.x from [here](https://www.terraform.io/downloads.html) and save it into `/usr/local/bin/terraform` folder (create it if it doesn't exists).
+
+```bash 
+```
+- Install Oneview Terraform Provider SDK
+```go
+# Download the source code for terraform-provider-oneview
+# Build the needed binary
+# Get the branch 'Terraform-0.12' terraform-provider-oneview which is supports Terraform v0.12.x.
+$ git clone -b Terraform-0.12  https://github.com/HewlettPackard/terraform-provider-oneview.git
+$ cd terraform-provider-oneview
+# Build the provider
+$ go build -o terraform-provider-oneview
+# Create the plugin location if it does not exist and copy the  provider binary there.
+$ mkdir -p ~/.terraform.d/plugins/
+$ mv terraform-provider-oneview ~/.terraform.d./plugins/
+
+```
+### Migrating existing Terraform-0.11 configuration file to Terraform-0.12
 The terraform-provider-oneview now supports Terraform 0.12.x . If you were using the configuration files which were compatible to Terraform 0.11 , those need to be upgraded to Terraform 0.12  using the below command :
 
 	terraform 0.12upgrade 
