@@ -15,16 +15,22 @@ Please refer to [notes](https://github.com/HewlettPackard/terraform-provider-one
 # Installation
 
 HPE OneView SDK for Terraform can be installed from Source or Docker container installation methods. You can either use a docker container which will have the HPE OneView SDK for terraform installed or perform local installation manually.
+The terraform-provider-oneview now supports both Terraform 0.11 and 0.12
+
+<details>
+<summary>Terraform 0.11 </summary>
+<br>
 
 ## Installing from Docker
+
 The light weight containerized version of the HPE OneView SDK for Terraform is available in the [Docker Store](https://store.docker.com/community/images/hewlettpackardenterprise/hewlettpackardenterprise/hpe-oneview-sdk-for-terraform). The Docker Store image tag consist of two sections: <sdk_version-OV_version>
 
 ```bash
 # Download and store a local copy of oneview-sdk-for-terraform and use it as a Docker Image.
-$ docker pull hewlettpackardenterprise/hpe-oneview-sdk-for-terraform:v1.6.0-OV5.5
+$ docker pull hewlettpackardenterprise/hpe-oneview-sdk-for-terraform:v1.7.0-11-OV5.6
 # Run docker commands below given, which  will in turn create a sh session 
 # where you can create files, issue commands and execute the examples.
-$ docker run -it docker pull hewlettpackardenterprise/hpe-oneview-sdk-for-terraform:v1.6.0-OV5.5 /bin/sh
+$ docker run -it docker pull hewlettpackardenterprise/hpe-oneview-sdk-for-terraform:v1.7.0-11-OV5.5 /bin/sh
 ```
 
 ## Installing in Local Setup
@@ -37,7 +43,7 @@ $ apt-get install build-essential git wget
 $ wget https://dl.google.com/go/go1.11.3.linux-amd64.tar.gz
 
 #unzip and untar the file 
-$ tar -zxvf go1.11.linux-amd64.tar.gz
+$ tar -zxvf go1.11.3.linux-amd64.tar.gz
 
 # move it to /usr/local/ and create directory for Go.
 $ mv go/ /usr/local/ 
@@ -54,9 +60,7 @@ $ export PATH=$PATH:$GOROOT/bin:$GOPATH/bin
 
 Install Terraform 0.11.x [from here](https://www.terraform.io/downloads.html) and save it into `/usr/local/bin/terraform` folder (create it if it doesn't exists).
 
-```bash 
-Note: This provider DOES NOT SUPPORT Terraform 0.12 or above.
-```
+
 
 ### Install OneView Terraform Provider SDK
 ```go
@@ -70,14 +74,71 @@ $ cd $GOPATH/src/github.com/HewlettPackard/terraform-provider-oneview
 
 # Download and store a local copy of terraform-provider-oneview and
 # use it as a Docker image.
-$ docker pull hewlettpackardenterprise/hpe-oneview-sdk-for-terraform:v1.6.0-OV5.5
+$ docker pull hewlettpackardenterprise/hpe-oneview-sdk-for-terraform:v1.7.0-11-OV5.5
 
 # Run docker commands using the "ash" shell from Alpine, this will in turn create
 # a sh session where you can create files, issue commands and execute both
 # terraform and the provider with ease.
-$ docker run -it hewlettpackardenterprise/hpe-oneview-sdk-for-terraform:v1.6.0-OV5.5 /bin/sh
+$ docker run -it hewlettpackardenterprise/hpe-oneview-sdk-for-terraform:v1.7.0-11-OV5.5 /bin/sh
 
 ```
+</details>
+
+<details>
+<summary>Terraform 0.12 </summary>
+<br>
+
+## Installing from Docker
+The light weight containerized version of the HPE OneView SDK for Terraform is available in the [Docker Store](https://store.docker.com/community/images/hewlettpackardenterprise/hewlettpackardenterprise/hpe-oneview-sdk-for-terraform). The Docker Store image tag consist of two sections: <sdk_version-OV_version>
+
+```bash
+# Download and store a local copy of oneview-sdk-for-terraform and use it as a Docker Image.
+$ docker pull hewlettpackardenterprise/hpe-oneview-sdk-for-terraform:v1.7.0-12-OV5.6
+# Run docker commands below given, which  will in turn create a sh session 
+# where you can create files, issue commands and execute the examples.
+$ docker run -it docker pull hewlettpackardenterprise/hpe-oneview-sdk-for-terraform:v1.7.0-12-OV5.6 /bin/sh
+```
+### Local Setup
+Local installation requires
+- Installing Go
+```bash 
+$ apt-get install build-essential git wget
+$ wget https://golang.org/dl/go1.15.7.linux-amd64.tar.gz
+
+#unzip and untar the file 
+$ tar -zxvf go1.15.7.linux-amd64.tar.gz
+
+# move it to /usr/local/ and create directory for Go.
+$ mv go/ /usr/local/ 
+$ mkdir ~/go
+```
+```bash 
+# Setting Environment Variable 
+$ export GOROOT=/usr/local/go
+$ export GOPATH=$HOME/go 
+$ export PATH=$PATH:$GOROOT/bin:$GOPATH/bin
+```
+- Installing Terraform
+
+	Install Terraform 0.12.x from [here](https://www.terraform.io/downloads.html) and save it into `/usr/local/bin/terraform` folder (create it if it doesn't exists).
+
+```bash 
+```
+- Install Oneview Terraform Provider SDK
+```go
+# Download the source code for terraform-provider-oneview
+# Build the needed binary
+# Get the branch 'Terraform-0.12' terraform-provider-oneview which is supports Terraform v0.12.x.
+$ git clone -b Terraform-0.12  https://github.com/HewlettPackard/terraform-provider-oneview.git
+$ cd terraform-provider-oneview
+# Build the provider
+$ go build -o terraform-provider-oneview
+# Create the plugin location if it does not exist and copy the  provider binary there.
+$ mkdir -p ~/.terraform.d/plugins/
+$ mv terraform-provider-oneview ~/.terraform.d./plugins/
+
+```
+</details>
 
 ## Configuration
 
@@ -158,7 +219,7 @@ $ terraform apply
 ```
 Note: Only a single terraform file (example file) should exist in the home folder to execute the above mentioned three commands. Once the resource is tested move that file to examples folder. 
 
-Note: Currently this SDK supports OneView API 2200 minimally, where we can test OneView API 2200 version with this SDK. If API version used is not supported then error will be thrown. If API version is not provided then appliance's maximum supported API version will be used. 
+Note: Currently this SDK supports OneView API 2400 minimally, where we can test OneView API 2400 version with this SDK. If API version used is not supported then error will be thrown. If API version is not provided then appliance's maximum supported API version will be used. 
 ## Migration from Terraform version 0.11 to 0.12.x
 ### Planning for a Migration 
  Installing Go
@@ -199,7 +260,7 @@ $ mkdir -p ~/.terraform.d/plugins/
 $ mv terraform-provider-oneview ~/.terraform.d./plugins/
 
 ```
-### Migrating existing Terraform-0.11 configuration file to Terraform-0.12
+### Migrating existing Terraform-0.11 configuration file(.tf file) to Terraform-0.12
 The terraform-provider-oneview now supports Terraform 0.12.x . If you were using the configuration files which were compatible to Terraform 0.11 , those need to be upgraded to Terraform 0.12  using the below command :
 
 	terraform 0.12upgrade 
@@ -209,6 +270,10 @@ More details about upgrade process can be found [here](https://www.terraform.io/
 Terraform 0.12 compatible provider is available in branch Terraform-0.12.
 
 https://github.com/HewlettPackard/terraform-provider-oneview/tree/Terraform-0.12
+
+### Provider upgradation
+If you have your own custom oneview resources you have to follow the steps to upgrade terraform-provider-oneview. If you are not using plugin sdk you have upgrade that first.
+Provider upgradation steps are available [here](https://www.terraform.io/docs/extend/terraform-0.12-compatibility.html) 
 
 
 ## API Implementation
